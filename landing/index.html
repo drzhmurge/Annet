@@ -285,8 +285,8 @@
         <div class="proxy-alert-body">
           <h2 class="proxy-title">Не открывается Telegram?</h2>
           <p class="proxy-sub">
-            Скачайте Incy и откройте конфиг. Туннель только для Telegram, бесплатно.
-            Когда Telegram снова заработает, откройте бот и активируйте 7 дней.
+            Вернём его бесплатно — пошаговая инструкция подберёт способ под ваш телефон.
+            Когда Telegram заработает, откройте бот и активируйте 7 дней.
           </p>
         </div>
       </div>
@@ -300,47 +300,25 @@
               <div class="free-tg-eyebrow">Бесплатно</div>
               <h3 class="free-tg-title">Telegram совсем не открывается</h3>
               <p class="free-tg-sub">
-                Скачайте Incy, откройте конфиг в один тап — туннель только для Telegram.
+                Пошаговая инструкция подберёт способ под ваш телефон — обычно хватает одной кнопки.
                 Затем зайдите в бот и активируйте доступ.
               </p>
-              <a href="free-tg.html" class="btn btn-ghost free-tg-more">Подробнее</a>
             </div>
 
             <div class="free-tg-card reveal">
               <div class="free-tg-card-main">
                 <div class="free-tg-steps-mini">
-                  <span>1. Скачайте Incy</span>
-                  <span>2. Откройте конфиг</span>
-                  <span>3. Включите туннель</span>
+                  <span>1. Вернём Telegram</span>
+                  <span>2. Откройте бот</span>
+                  <span>3. Заберите 7 дней</span>
                 </div>
                 <div class="free-tg-actions">
-                  <a href="https://api.annet.cloud/api/vpn/deeplink/open?target=incy%3A%2F%2Fadd%2Fhttps%3A%2F%2Frem.annet.cloud%3A9443%2Fapi%2Fsub%2Fo4uyGMSEXup1YDvw&amp;sub=https%3A%2F%2Frem.annet.cloud%3A9443%2Fapi%2Fsub%2Fo4uyGMSEXup1YDvw"
+                  <a href="go.html?mode=free"
                      class="btn btn-primary btn-hud"
-                     target="_blank" rel="noopener"
-                     onclick="ym(108239554,'reachGoal','free_tg_open_incy'); ym(108239554,'reachGoal','get_free_subscribe'); return true;">
-                    Открыть в Incy
+                     data-keep-query
+                     onclick="ym(108239554,'reachGoal','free_tg_go'); return true;">
+                    Вернуть Telegram бесплатно
                   </a>
-                  <a href="https://apps.apple.com/ru/app/incy/id6756943388"
-                     class="btn btn-ghost"
-                     target="_blank" rel="noopener"
-                     onclick="ym(108239554,'reachGoal','free_tg_download_incy'); return true;">
-                    App Store
-                  </a>
-                  <a href="https://play.google.com/store/apps/details?id=llc.itdev.incy&hl=ru"
-                     class="btn btn-ghost"
-                     target="_blank" rel="noopener"
-                     onclick="ym(108239554,'reachGoal','free_tg_download_incy'); return true;">
-                    Google Play
-                  </a>
-                </div>
-                <div class="free-tg-happ">
-                  <a href="https://api.annet.cloud/api/vpn/deeplink/open?target=happ%3A%2F%2Fadd%2Fhttps%3A%2F%2Frem.annet.cloud%3A9443%2Fapi%2Fsub%2Fo4uyGMSEXup1YDvw&amp;sub=https%3A%2F%2Frem.annet.cloud%3A9443%2Fapi%2Fsub%2Fo4uyGMSEXup1YDvw"
-                     class="link"
-                     target="_blank" rel="noopener"
-                     onclick="ym(108239554,'reachGoal','free_tg_open_happ'); ym(108239554,'reachGoal','get_free_subscribe'); return true;">
-                    Открыть в Happ Plus
-                  </a>
-                  <span class="free-tg-happ-note">- недоступен для скачивания в российском App Store; если уже скачан на IOS / Android / десктоп ок</span>
                 </div>
               </div>
             </div>
@@ -419,7 +397,8 @@
           <span class="cta-gate-choice-label">Да, открывается</span>
           <span class="cta-gate-choice-desc">Перейти в бот и получить 7 дней</span>
         </a>
-        <a href="#proxy"
+        <a href="go.html?mode=free"
+           data-keep-query
            class="cta-gate-choice cta-gate-choice-no"
            data-gate-help
            onclick="ym(108239554,'reachGoal','gate_tg_no'); return true;">
@@ -581,6 +560,12 @@
           document.querySelectorAll('a[href="' + page + '"]').forEach(function (a) {
             a.href = page + landingQs;
           });
+        });
+
+        document.querySelectorAll('a[data-keep-query]').forEach(function (a) {
+          var base = a.getAttribute('href').split('#')[0];
+          var extra = landingQs.replace(/^\?/, '');
+          if (extra) a.href = base + (base.indexOf('?') < 0 ? '?' : '&') + extra;
         });
 
         var ref = promo || code;

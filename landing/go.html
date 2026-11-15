@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Подключение - Annet Cloud</title>
+  <meta name="robots" content="noindex">
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=108239554', 'ym');
+    ym(108239554, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/108239554" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+
+  <style>
+    :root {
+      --bg: #0d0d0d; --bg-card: #181818; --bg-card-2: #1e1e1e;
+      --accent: #D56000; --accent-hover: #e87215;
+      --accent-dim: rgba(213, 96, 0, 0.12); --accent-border: rgba(213, 96, 0, 0.25);
+      --text: #ffffff; --text-muted: #9a9a9a; --text-dim: #555555;
+      --border: rgba(255, 255, 255, 0.07);
+      --ok: #3ccf7a;
+      --hud: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--text); }
+    body {
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      font-size: 16px; line-height: 1.5; min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(600px 300px at 50% -80px, rgba(213, 96, 0, 0.18), transparent 70%),
+        var(--bg);
+    }
+    a { color: inherit; }
+    .wrap { max-width: 460px; margin: 0 auto; padding: 20px 16px 48px; }
+
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+    header img { height: 30px; display: block; }
+    header a.support { font-size: 14px; color: var(--text-muted); text-decoration: none; }
+
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    h1 { font-size: 28px; line-height: 1.15; font-weight: 800; margin-bottom: 12px; }
+    .lead { color: var(--text-muted); margin-bottom: 24px; }
+    .lead b { color: var(--text); font-weight: 600; }
+
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; min-height: 54px; padding: 14px 18px;
+      font: 800 16px/1.2 Inter, system-ui, sans-serif; color: #fff; text-decoration: none; text-align: center;
+      border: 0; cursor: pointer; clip-path: var(--hud);
+      background: linear-gradient(105deg, #f07820 0%, #d56000 28%, #b84e00 62%, #e86810 100%);
+      transition: filter .2s ease, transform .2s ease;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-ghost { background: var(--bg-card-2); font-weight: 600; box-shadow: inset 0 0 0 1px var(--accent-border); }
+    .btn small { display: block; font-weight: 500; font-size: 13px; opacity: .85; }
+    .btn + .btn, .btn + .row, .row + .btn { margin-top: 10px; }
+    .row { display: flex; gap: 10px; }
+    .row .btn { margin-top: 0; }
+
+    .link { background: none; border: 0; padding: 0; font: inherit; color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .muted { color: var(--text-muted); font-size: 14px; }
+    .center { text-align: center; }
+    .mt { margin-top: 16px; }
+
+    /* Проверка */
+    .checking { padding: 56px 0 24px; text-align: center; }
+    .spinner { width: 44px; height: 44px; margin: 0 auto 20px; border-radius: 50%; border: 3px solid var(--accent-dim); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Шаги */
+    .step { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 12px; transition: opacity .25s ease, border-color .25s ease; }
+    .step-head { display: flex; align-items: center; gap: 12px; }
+    .num { flex: 0 0 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--accent-dim); color: var(--accent-hover); border: 1px solid var(--accent-border); }
+    .step-title { font-weight: 700; font-size: 17px; }
+    .step-body { margin-top: 14px; }
+    .step-body p { color: var(--text-muted); font-size: 15px; margin-bottom: 14px; }
+    .step.is-active { border-color: var(--accent-border); }
+    .step.is-locked { opacity: .45; }
+    .step.is-locked .step-body, .step.is-done .step-body { display: none; }
+    .step.is-done .num { background: rgba(60, 207, 122, .14); border-color: rgba(60, 207, 122, .35); color: var(--ok); font-size: 0; }
+    .step.is-done .num::before { content: "✓"; font-size: 15px; }
+    .step.is-done .step-title { color: var(--text-muted); }
+    .redo { margin-left: auto; font-size: 13px; }
+    .step:not(.is-done) .redo { display: none; }
+
+    .notice { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--accent-dim); border: 1px solid var(--accent-border); font-size: 14px; color: var(--text); }
+    .notice.show { display: block; }
+    .notice p { color: var(--text) !important; font-size: 14px !important; margin-bottom: 10px !important; }
+
+    .finish { margin-top: 20px; padding: 18px; border-radius: 16px; background: linear-gradient(180deg, rgba(213, 96, 0, .14), rgba(213, 96, 0, .04)); border: 1px solid var(--accent-border); }
+    .finish h2 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .finish p { color: var(--text-muted); font-size: 15px; margin-bottom: 14px; }
+
+    details summary { list-style: none; text-align: center; display: block; }
+    details summary::-webkit-details-marker { display: none; }
+    details .notice { margin-top: 12px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="index.html" class="js-landing-link"><img src="assets/logo.png" alt="Annet Cloud"></a>
+      <a class="support" href="tg://resolve?domain=annetcloud_support">Поддержка</a>
+    </header>
+
+    <!-- 1. Проверка доступности Telegram -->
+    <section id="screen-check" class="checking">
+      <div class="spinner" aria-hidden="true"></div>
+      <h1 style="font-size:22px">Проверяем, открывается ли у вас Telegram…</h1>
+      <p class="muted">Пара секунд — подберём удобный способ подключения</p>
+    </section>
+
+    <!-- 2а. Telegram доступен -->
+    <section id="screen-ok" hidden>
+      <div class="eyebrow">Telegram доступен</div>
+      <h1>Подключение занимает минуту</h1>
+      <p class="lead">Откройте нашего бота в Telegram, нажмите <b>«Получить доступ»</b> — бот выдаст подписку на <b>7 дней бесплатно</b>, карта не нужна.</p>
+      <a class="btn js-bot-trial" data-goal="start_trial" href="https://t.me/annetcloud_bot">Открыть бот и получить 7 дней</a>
+      <p class="muted center mt">Бот не открывается или Telegram висит на «Соединение…»?<br>
+        <button type="button" class="link" data-show="free">Вернуть Telegram бесплатно</button></p>
+    </section>
+
+    <!-- 2б. Telegram недоступен -->
+    <section id="screen-free" hidden>
+      <div class="eyebrow">Бесплатно · без регистрации</div>
+      <h1>Сначала вернём Telegram</h1>
+
+      <!-- План А: MTProto-прокси прямо в Telegram -->
+      <div class="js-plan-proxy">
+        <p class="lead">Похоже, Telegram у вас сейчас не работает. Подключим его через наш бесплатный прокси — <b>одна кнопка, ничего устанавливать не нужно</b>.</p>
+        <div class="step is-active">
+          <div class="step-head"><span class="num">1</span><span class="step-title">Подключите прокси</span></div>
+          <div class="step-body">
+            <p>Откроется Telegram и покажет окно «Прокси-сервер». Нажмите <b>«Подключить прокси»</b> — через пару секунд чаты начнут загружаться.</p>
+            <a class="btn js-open-proxy" href="#">Подключить прокси в Telegram</a>
+          </div>
+        </div>
+        <div class="step js-proxy-result" hidden>
+          <div class="step-head"><span class="num">2</span><span class="step-title">Telegram заработал?</span></div>
+          <div class="step-body">
+            <div class="finish" style="margin-top:0">
+              <h2>Если да — заберите полную защиту</h2>
+              <p>Прокси работает только для Telegram. В нашем боте можно бесплатно получить 7 дней Annet Cloud: весь трафик, все приложения, без ограничений по скорости. Карта не нужна.</p>
+              <a class="btn js-bot-trial" data-goal="free_tg_proxy_to_bot" href="https://t.me/annetcloud_bot">Получить 7 дней в боте</a>
+            </div>
+            <button type="button" class="btn btn-ghost js-proxy-fail" style="margin-top:12px">Нет, Telegram не грузится</button>
+          </div>
+        </div>
+        <p class="muted center mt">Прокси не помог? <button type="button" class="link js-proxy-fail">Другой способ — через приложение</button></p>
+      </div>
+
+      <!-- План Б: приложение-клиент с подпиской только для Telegram -->
+      <div class="js-plan-app" hidden>
+        <p class="lead">Подключим Telegram через приложение-клиент: в него загрузится наша бесплатная настройка, которая включает <b>только Telegram</b> и не трогает остальной интернет.</p>
+
+        <div class="step" data-step="1">
+          <div class="step-head">
+            <span class="num">1</span><span class="step-title">Установите приложение</span>
+            <button type="button" class="link redo" data-goto="1">назад</button>
+          </div>
+          <div class="step-body">
+            <!-- iPhone -->
+            <div class="js-os-ios">
+              <p>Incy, Happ и похожие приложения убрали из российского App Store. Если одно из них <b>уже стоит</b> у вас на iPhone — оно работает, переходите к шагу 2.</p>
+              <button type="button" class="btn" data-goto="2">У меня есть Incy или Happ →</button>
+              <details class="mt">
+                <summary class="link">Приложения нет — как установить</summary>
+                <div class="notice show">
+                  <p>Incy остаётся в App Store других стран. Можно временно сменить страну Apple ID (например, на Казахстан), скачать приложение и вернуть Россию:</p>
+                  <p>Настройки → ваше имя → Медиаматериалы и покупки → Просмотреть → Страна или регион. Для смены нужно, чтобы на балансе Apple ID было 0 ₽ и не было активных подписок; способ оплаты — «Нет».</p>
+                  <a class="btn btn-ghost" data-goal="free_tg_download_incy" href="https://apps.apple.com/kz/app/incy/id6756943388" target="_blank" rel="noopener">Incy в App Store</a>
+                  <button type="button" class="btn btn-ghost" data-goto="2">Установил →</button>
+                </div>
+              </details>
+            </div>
+            <!-- Android / компьютер -->
+            <div class="js-os-other">
+              <p>Бесплатное приложение Incy.</p>
+              <a class="btn" data-goal="free_tg_download_incy" href="https://play.google.com/store/apps/details?id=llc.itdev.incy&hl=ru" target="_blank" rel="noopener">Скачать Incy в Google Play</a>
+              <p class="muted center mt">Нет в Google Play или нужна версия для компьютера? <a class="link" data-goal="free_tg_download_incy" href="https://incy.cc" target="_blank" rel="noopener">Сайт Incy</a></p>
+              <button type="button" class="btn btn-ghost" data-goto="2">Incy уже установлен →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" data-step="2">
+          <div class="step-head">
+            <span class="num">2</span><span class="step-title">Добавьте настройку</span>
+            <button type="button" class="link redo" data-goto="2">назад</button>
+          </div>
+          <div class="step-body">
+            <p>Нажмите кнопку для вашего приложения — оно откроется, и настройка «Annet» добавится сама. Если приложение спросит разрешение на VPN-подключение — разрешите.</p>
+            <a class="btn js-open-app" data-app="incy" href="#">Добавить в Incy</a>
+            <a class="btn btn-ghost js-open-app" data-app="happ" href="#">Добавить в Happ</a>
+            <div class="notice js-open-fail">
+              <p>Не открылось? Так бывает, если приложение не установлено или страница открыта внутри другого приложения (VK, Яндекс). Попробуйте так:</p>
+              <button type="button" class="btn btn-ghost js-copy" data-goal="free_tg_copy">Скопировать ссылку настройки</button>
+              <p class="mt" style="margin-bottom:0!important">Затем откройте приложение и добавьте подписку из буфера обмена. Или откройте эту страницу в Safari / Chrome.</p>
+            </div>
+            <button type="button" class="btn btn-ghost" data-goto="3">Настройка добавилась →</button>
+          </div>
+        </div>
+
+        <div class="step" data-step="3">
+          <div class="step-head">
+            <span class="num">3</span><span class="step-title">Включите и откройте Telegram</span>
+          </div>
+          <div class="step-body">
+            <p>В приложении нажмите кнопку подключения, затем откройте Telegram — он должен загрузиться.</p>
+            <div class="finish">
+              <h2>Telegram заработал? Теперь — полная защита</h2>
+              <p>В нашем боте можно бесплатно получить 7 дней Annet Cloud: весь трафик, все приложения, без ограничений по скорости. Карта не нужна.</p>
+              <a class="btn js-bot-trial" data-goal="free_tg_to_bot" href="https://t.me/annetcloud_bot">Получить 7 дней в боте</a>
+            </div>
+            <p class="muted center mt">Telegram всё ещё не грузится? <button type="button" class="link" data-goto="2">Повторите шаг 2</button></p>
+          </div>
+        </div>
+      </div>
+
+      <p class="muted center mt">Telegram на самом деле работает? <button type="button" class="link" data-show="ok">Сразу в бот</button></p>
+    </section>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ================= Настройки ================= */
+    var YM_ID = 108239554;
+    var BOT_BASE = 'https://t.me/annetcloud_bot';
+    var SUB_URL = 'https://rem.annet.cloud:9443/api/sub/o4uyGMSEXup1YDvw';
+    // MTProto-прокси для Telegram. Формат: tg://proxy?server=HOST&port=PORT&secret=SECRET
+    // Если оставить пустым — блок с прокси не показывается, сразу открывается вариант с приложением.
+    var PROXY_URL = '';
+    var APP_SCHEMES = {
+      incy: 'incy://add/' + SUB_URL,
+      happ: 'happ://add/' + SUB_URL
+    };
+    // Картинки на доменах Telegram: если хоть одна загрузилась — считаем, что Telegram доступен.
+    var TG_PROBES = [
+      'https://telegram.org/img/t_logo.png',
+      'https://telegram.org/favicon.ico'
+    ];
+    var PROBE_TIMEOUT = 2500;     // мс
+    var OPEN_FAIL_TIMEOUT = 1800; // мс: если страница не ушла в фон — считаем, что приложение не открылось
+    var STATE_KEY = 'annet_go_step';
+
+    /* ================= Утилиты ================= */
+    function goal(name, params) {
+      try { if (typeof ym === 'function') ym(YM_ID, 'reachGoal', name, params || {}); } catch (e) {}
+    }
+    function $(sel, root) { return (root || document).querySelector(sel); }
+    function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+    function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+
+    var qs = new URLSearchParams(location.search);
+    var ua = navigator.userAgent || '';
+    var OS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios'
+           : /Android/i.test(ua) ? 'android' : 'desktop';
+
+    /* ===== Ссылки на бота: та же логика меток, что на лендинге (yclid / start_code / start_promo) ===== */
+    var YCLID_RE = /^\d{1,25}$/;
+    function clean(raw) { if (!raw) return null; raw = String(raw).trim().replace(/[^a-zA-Z0-9_-]/g, ''); return raw || null; }
+    function getYclid() {
+      var u = qs.get('yclid') || '';
+      if (u && YCLID_RE.test(u)) { store('annet_yclid', u); return u; }
+      var s = store('annet_yclid') || '';
+      return YCLID_RE.test(s) ? s : '';
+    }
+    function botStart(isTrial) {
+      var yclid = getYclid(), code = clean(qs.get('start_code')), promo = clean(qs.get('start_promo'));
+      if (yclid) {
+        var suffix = promo ? '-p_' + promo.slice(0, 30) : code ? '-c_' + code.slice(0, 30) : isTrial ? '-t' : '';
+        var p = 'y_' + yclid + suffix;
+        return p.length <= 64 ? p : 'y_' + yclid;
+      }
+      if (promo) return ('promo_' + promo).slice(0, 64);
+      if (code) return ('code_' + code).slice(0, 64);
+      return isTrial ? 't' : null;
+    }
+    var trialStart = botStart(true);
+    var trialHref = trialStart ? BOT_BASE + '?start=' + encodeURIComponent(trialStart) : BOT_BASE;
+    $all('a.js-bot-trial').forEach(function (a) { a.href = trialHref; });
+    $all('a.js-landing-link').forEach(function (a) { a.href = 'index.html' + location.search; });
+
+    /* ================= Экраны ================= */
+    var screens = { check: $('#screen-check'), ok: $('#screen-ok'), free: $('#screen-free') };
+    var current = null;
+    function show(name, reason) {
+      if (current === name) return;
+      current = name;
+      Object.keys(screens).forEach(function (k) { screens[k].hidden = k !== name; });
+      window.scrollTo(0, 0);
+      if (name === 'ok') goal('go_screen_bot', { reason: reason });
+      if (name === 'free') { goal('go_screen_free', { reason: reason }); initFree(); }
+    }
+    $all('[data-show]').forEach(function (b) {
+      b.addEventListener('click', function () { show(b.getAttribute('data-show'), 'manual'); });
+    });
+
+    /* ================= Проверка Telegram ================= */
+    function probeTelegram(cb) {
+      var done = false, pending = TG_PROBES.length;
+      function finish(ok) { if (done) return; done = true; clearTimeout(timer); cb(ok); }
+      var timer = setTimeout(function () { finish(false); }, PROBE_TIMEOUT);
+      TG_PROBES.forEach(function (src) {
+        var img = new Image();
+        img.onload = function () { finish(true); };
+        img.onerror = function () { if (--pending === 0) finish(false); };
+        img.src = src + (src.indexOf('?') < 0 ? '?' : '&') + '_=' + Date.now();
+      });
+    }
+
+    /* ================= План А: прокси ================= */
+    var planProxy = $('.js-plan-proxy'), planApp = $('.js-plan-app');
+    function showAppPlan(reason) {
+      planProxy.hidden = true; planApp.hidden = false;
+      goal('free_tg_plan_app', { reason: reason });
+      setStep(Number(store(STATE_KEY)) || 1, true);
+      window.scrollTo(0, 0);
+    }
+    function initFree() {
+      if (!PROXY_URL) { showAppPlan('no_proxy'); return; }
+      planProxy.hidden = false; planApp.hidden = true;
+    }
+    var proxyResult = $('.js-proxy-result');
+    $('.js-open-proxy').href = PROXY_URL || '#';
+    $('.js-open-proxy').addEventListener('click', function (e) {
+      e.preventDefault();
+      goal('free_tg_proxy_open', { os: OS });
+      tryOpenApp(PROXY_URL, function () { goal('free_tg_proxy_open_fail', { os: OS }); });
+      // Показываем «Получилось?» через пару секунд (или сразу, когда человек вернётся на страницу)
+      setTimeout(function () { proxyResult.hidden = false; }, 1500);
+    });
+    $all('.js-proxy-fail').forEach(function (b) {
+      b.addEventListener('click', function () { goal('free_tg_proxy_fail'); showAppPlan('proxy_fail'); });
+    });
+
+    /* ================= План Б: приложение ================= */
+    var isIOS = OS === 'ios';
+    $all('.js-os-ios').forEach(function (el) { el.hidden = !isIOS; });
+    $all('.js-os-other').forEach(function (el) { el.hidden = isIOS; });
+
+    var steps = $all('.js-plan-app .step');
+    function setStep(n, silent) {
+      n = Math.min(Math.max(n, 1), 3);
+      steps.forEach(function (el) {
+        var i = Number(el.getAttribute('data-step'));
+        el.classList.toggle('is-done', i < n);
+        el.classList.toggle('is-active', i === n);
+        el.classList.toggle('is-locked', i > n);
+      });
+      store(STATE_KEY, String(n));
+      if (!silent) {
+        goal('free_tg_step_' + n);
+        var active = steps[n - 1];
+        if (active && active.scrollIntoView) active.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    $all('[data-goto]').forEach(function (b) {
+      b.addEventListener('click', function () { setStep(Number(b.getAttribute('data-goto'))); });
+    });
+
+    // Цели по data-goal; ушёл в магазин и вернулся — сразу шаг 2
+    var wentToStore = false;
+    $all('[data-goal]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var g = a.getAttribute('data-goal');
+        goal(g);
+        if (g === 'free_tg_download_incy') wentToStore = true;
+      });
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && wentToStore) { wentToStore = false; setStep(2); }
+    });
+
+    // Открыть приложение по схеме и понять, что не открылось
+    function tryOpenApp(url, onFail) {
+      var left = false;
+      function onHide() { if (document.visibilityState === 'hidden') left = true; }
+      function onBlur() { left = true; }
+      document.addEventListener('visibilitychange', onHide);
+      window.addEventListener('pagehide', onBlur);
+      window.addEventListener('blur', onBlur);
+      setTimeout(function () {
+        document.removeEventListener('visibilitychange', onHide);
+        window.removeEventListener('pagehide', onBlur);
+        window.removeEventListener('blur', onBlur);
+        if (!left) onFail();
+      }, OPEN_FAIL_TIMEOUT);
+      window.location.href = url;
+    }
+
+    var failBox = $('.js-open-fail');
+    $all('.js-open-app').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var app = a.getAttribute('data-app');
+        goal('free_tg_open_' + app); goal('get_free_subscribe');
+        failBox.classList.remove('show');
+        tryOpenApp(APP_SCHEMES[app], function () { failBox.classList.add('show'); goal('free_tg_open_fail', { app: app, os: OS }); });
+      });
+    });
+
+    $('.js-copy').addEventListener('click', function () {
+      var btn = this;
+      function ok() { btn.textContent = '✓ Ссылка скопирована'; }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = SUB_URL; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (e) { btn.textContent = SUB_URL; }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(SUB_URL).then(ok, fallback);
+      else fallback();
+    });
+
+    /* ================= Старт ================= */
+    var forced = qs.get('mode'); // ?mode=bot | ?mode=free — без проверки (для отдельных объявлений и тестов)
+    if (forced === 'bot') show('ok', 'forced');
+    else if (forced === 'free') show('free', 'forced');
+    else {
+      var t0 = Date.now();
+      probeTelegram(function (ok) {
+        goal(ok ? 'go_tg_ok' : 'go_tg_fail', { ms: Date.now() - t0, os: OS });
+        // минимум ~0.6 с на экране проверки, чтобы не было «мигания»
+        setTimeout(function () { show(ok ? 'ok' : 'free', 'probe'); }, Math.max(0, 600 - (Date.now() - t0)));
+      });
+    }
+
+  })();
+  </script>
+</body>
+</html>
